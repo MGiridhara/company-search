@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <meta name="description" content="Search 600 sample Indian companies by registered name, former name or company number.">
+  <title>Company Registry — Search Indian companies</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to search</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand" aria-label="Company Registry home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5.5L12 2v19M12 7l7 3.5V21M3 21h18M8.5 8.5v.1M8.5 12v.1M8.5 15.5v.1M15.5 12.5v.1M15.5 16v.1"/></svg></span>
+        <span>Company<span class="brand-accent">Registry</span></span>
+      </a>
+      <span class="header-meta"><span class="dataset-dot"></span> Sample directory</span>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INDIAN COMPANY SEARCH</div>
+      <h1 id="page-title">Find the right company.</h1>
+      <p>Search by registered name, former name or company number. A spelling mistake won't get in the way.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search and filters">
+      <form id="search-form" role="search" novalidate>
+        <label for="query" class="field-label">Company name or number</label>
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="query" type="search" placeholder="e.g. Bluepeak, Everline Foods, or CIN" autocomplete="off" spellcheck="false" maxlength="500" aria-describedby="search-help">
+            <button id="clear-query" type="button" class="clear-query" aria-label="Clear search" hidden>×</button>
+          </div>
+          <button class="primary-button" type="submit">Search <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5"/></svg></button>
+        </div>
+        <p class="sr-only" id="search-help">Search results update automatically. Enter a full or partial name or company number.</p>
+        <div class="example-row" id="examples"><span>Try:</span><button type="button" data-example="Bluepek">Bluepek</button><button type="button" data-example="Everline Foods Pvt Ltd">Everline Foods Pvt Ltd</button><button type="button" data-example="U63241UP2023PTC100000">U63241UP2023PTC100000</button></div>
+      </form>
+      <div class="filters">
+        <div class="filter-field"><label for="state">State</label><select id="state"><option value="">All states</option></select></div>
+        <div class="filter-field"><label for="status">Status</label><select id="status"><option value="">All statuses</option></select></div>
+        <button class="ghost-button" id="reset" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 1 2.3 5.2M3 10V5M3 10h5"/></svg> Reset filters</button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="result-heading">
+      <div class="results-toolbar">
+        <div><h2 id="result-heading">Companies</h2><p id="result-summary" role="status" aria-live="polite">Loading company records…</p></div>
+        <div class="sort-field"><label for="sort">Sort by</label><select id="sort" aria-label="Sort results"><option value="relevance">Best match</option><option value="name">Name A–Z</option><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+      </div>
+      <div id="active-filters" class="active-filters" hidden aria-label="Applied filters"></div>
+      <div class="result-table" id="result-table" hidden>
+        <div class="table-header" aria-hidden="true"><span>Company / registration number</span><span>Registry details</span><span>Status</span></div>
+        <div id="results" class="results-list"></div>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7M11 14h6"/></svg></div>
+        <h3 id="empty-title">No companies found</h3>
+        <p id="empty-text"></p>
+        <div id="empty-actions" class="empty-actions"></div>
+      </div>
+      <div id="pagination" class="pagination" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div><span>CompanyRegistry</span><span>600 sample records · FileSure take-home project</span></div><p>Demonstration data only. Not official MCA records.</p></footer>
+  <template id="result-template">
+    <article class="company-row">
+      <div class="company-main">
+        <div class="company-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V6l7-3 7 3v15M3 21h18M9 8h.1M9 12h.1M9 16h.1M15 8h.1M15 12h.1M15 16h.1"/></svg></div>
+        <div class="company-identity"><h3></h3><div class="cin-line"><span class="cin-label">CIN</span><code class="company-number"></code><button type="button" class="copy-button" aria-label="Copy company number" title="Copy company number"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.6"/><path d="M13 7V4a1.6 1.6 0 0 0-1.6-1.6H4A1.6 1.6 0 0 0 2.4 4v7.4A1.6 1.6 0 0 0 4 13h3"/></svg></button></div><p class="former-name" hidden></p><span class="match-label" hidden></span></div>
+      </div>
+      <dl class="registry-details"><div><dt>State</dt><dd class="company-state"></dd></div><div><dt>Incorporated</dt><dd class="company-date"></dd></div><div><dt>Paid-up capital</dt><dd class="company-capital"></dd></div></dl>
+      <div class="status-cell"><span class="status-pill"><span class="status-dot"></span><span class="status-text"></span></span></div>
+    </article>
+  </template>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

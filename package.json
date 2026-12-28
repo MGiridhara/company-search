@@ -1,0 +1,13 @@
+{
+  "name": "company-search",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fast, typo-tolerant search over FileSure's take-home company dataset.",
+  "scripts": {
+    "start": "node scripts/server.mjs",
+    "test": "node --test",
+    "data:build": "node scripts/convert-csv.mjs"
+  },
+  "engines": {"node": ">=18"}
+}
